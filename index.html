@@ -2,42 +2,36 @@
 <html>
 <head>
     <title>BMI Calculator</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <h1>BMI Calculator</h1>
-        <p>Check your Body Mass Index</p>
+    <h1>BMI Calculator</h1>
+    <p>Check your Body Mass Index</p>
 
-        <label>Enter Weight (kg)</label>
-        <input type="number" id="weight" placeholder="Enter weight"><br>
+    <label>Enter Your Weight (kg)</label>
+    <input type="number" id="weight" placeholder="Example: 60">
 
-        <label>Enter Height (cm)</label>
-        <input type="number" id="height" placeholder="Enter height"><br>
+    <label>Enter Your Height (cm)</label>
+    <input type="number" id="height" placeholder="Example: 165">
 
-        <button onclick="calculateBMI()">Calculate BMI</button>
+    <button onclick="calculateBMI()">Calculate BMI</button>
 
-        <button onclick="resetBMI()" class="reset">Reset</button>
+    <div id="result">
+        <h2 id="bmiValue"></h2>
+        <h3 id="category"></h3>
 
-        <div id="output">
-            <h2 id="bmi"></h2>
-            <h2 id="category"></h2>
+        <img id="bmiImage" src="" alt="BMI category" style="display:none;">
 
-            <img id="bmiImage" src="" alt="BMI category image">
+        <p id="advice"></p>
 
-            <h3>Do's</h3>
-            <p id="dos"></p>
-
-            <h3>Don'ts</h3>
-            <p id="donts"></p>
-        </div>
-
+        <div id="tips"></div>
     </div>
 
-    <script src="script.js"></script>
+</div>
 
+<script src="script.js"></script>
 </body>
 </html>
