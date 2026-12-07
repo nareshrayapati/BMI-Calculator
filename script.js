@@ -3,84 +3,113 @@ function calculateBMI() {
     let weight = Number(document.getElementById("weight").value);
     let height = Number(document.getElementById("height").value);
 
-    if (weight <= 0 || height <= 0) {
+    if (weight <= 0 || height <= 0 ||
+        !Number.isFinite(weight) ||
+        !Number.isFinite(height)) {
         alert("Please enter valid weight and height!");
         return;
     }
 
+    // Convert height from cm to meters
     height = height / 100;
 
+    // BMI Formula
     let bmi = weight / (height * height);
 
-    document.getElementById("bmi").innerHTML =
-        "Your BMI: " + bmi.toFixed(2);
+    bmi = bmi.toFixed(2);
 
     let category = "";
     let image = "";
-    let dos = "";
-    let donts = "";
+    let advice = "";
+    let tips = "";
 
     if (bmi < 18.5) {
 
         category = "Underweight";
-        image = "https://i0.wp.com/2.bp.blogspot.com/-CHuGtuTD0SM/Vhrb8_TQ2qI/AAAAAAAAAb8/IjNZqINQuGU/s1600/Are-You-Underweight-Natural-Remedies-Just-For-You.jpg";
+        image = "https://placehold.co/300x200/edf4ff/345?text=Underweight";
+        advice = "Your BMI is below the healthy range.";
+        tips = `
+            <h3>Do's</h3>
+            <ul>
+                <li>Eat balanced meals.</li>
+                <li>Include protein-rich foods.</li>
+                <li>Exercise regularly.</li>
+            </ul>
+            <h3>Don'ts</h3>
+            <ul>
+                <li>Don't skip meals.</li>
+                <li>Don't depend on junk food.</li>
+            </ul>
+        `;
 
-        dos = "Eat balanced meals, include protein, fruits and nuts. Consult a dietitian if needed.";
-
-        donts = "Don't skip meals or follow restrictive diets.";
-
-    }
-
-    else if (bmi < 25) {
+    } else if (bmi < 25) {
 
         category = "Normal Weight";
-        image = "https://images.indianexpress.com/2023/01/weight-loss_200_getty.jpg";
+        image = "https://placehold.co/300x200/e5ffe9/254?text=Healthy+Range";
+        advice = "Your BMI is within the healthy range.";
+        tips = `
+            <h3>Do's</h3>
+            <ul>
+                <li>Eat nutritious food.</li>
+                <li>Drink enough water.</li>
+                <li>Stay physically active.</li>
+            </ul>
+            <h3>Don'ts</h3>
+            <ul>
+                <li>Don't skip meals.</li>
+                <li>Don't avoid exercise.</li>
+            </ul>
+        `;
 
-        dos = "Eat nutritious food, exercise regularly and sleep well.";
-
-        donts = "Don't skip meals or ignore physical activity.";
-
-    }
-
-    else if (bmi < 30) {
+    } else if (bmi < 30) {
 
         category = "Overweight";
-        image = "https://images.moneycontrol.com/static-mcnews/2024/06/20240626064144_Health-risks-of-obesity-and-weight-gain.jpg?impolicy=website&width=1280&height=720";
+        image = "https://placehold.co/300x200/fff1d6/654?text=Overweight";
+        advice = "Your BMI is above the healthy range.";
+        tips = `
+            <h3>Do's</h3>
+            <ul>
+                <li>Choose balanced meals.</li>
+                <li>Walk or exercise regularly.</li>
+                <li>Maintain good sleep habits.</li>
+            </ul>
+            <h3>Don'ts</h3>
+            <ul>
+                <li>Don't consume excess sugary drinks.</li>
+                <li>Don't follow crash diets.</li>
+            </ul>
+        `;
 
-        dos = "Choose balanced meals, walk regularly and stay active.";
+    } else {
 
-        donts = "Avoid crash diets and sugary drinks.";
-
+        category = "Obese";
+        image = "https://placehold.co/300x200/ffe5e5/633?text=Obesity+Range";
+        advice = "Your BMI is in the obesity range.";
+        tips = `
+            <h3>Do's</h3>
+            <ul>
+                <li>Choose healthy food habits.</li>
+                <li>Start suitable physical activity.</li>
+                <li>Consult a healthcare professional.</li>
+            </ul>
+            <h3>Don'ts</h3>
+            <ul>
+                <li>Don't try extreme diets.</li>
+                <li>Don't ignore your health.</li>
+            </ul>
+        `;
     }
 
-    else {
+    document.getElementById("bmiValue").innerText =
+        "Your BMI: " + bmi;
 
-        category = "Obesity Range";
-        image = "https://iapsm.org/blog/wp-content/uploads/2024/08/Addressing-Childhood-Obesity-in-Todays-India-A-Growing-Concern.jpg";
-
-        dos = "Consult a healthcare professional and choose suitable physical activities.";
-
-        donts = "Avoid extreme diets and self-medication.";
-
-    }
-
-    document.getElementById("category").innerHTML = category;
+    document.getElementById("category").innerText =
+        category;
 
     document.getElementById("bmiImage").src = image;
+    document.getElementById("bmiImage").style.display = "block";
 
-    document.getElementById("dos").innerHTML = dos;
+    document.getElementById("advice").innerText = advice;
 
-    document.getElementById("donts").innerHTML = donts;
-
-    document.getElementById("output").style.display = "block";
-}
-
-
-function resetBMI() {
-
-    document.getElementById("weight").value = "";
-    document.getElementById("height").value = "";
-
-    document.getElementById("output").style.display = "none";
-
+    document.getElementById("tips").innerHTML = tips;
 }
