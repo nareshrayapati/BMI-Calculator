@@ -26,7 +26,7 @@ function calculateBMI() {
     if (bmi < 18.5) {
 
         category = "Underweight";
-        image = "https://placehold.co/300x200/edf4ff/345?text=Underweight";
+        image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStnzNQwFfFMm1wRsxt3cXSO5ROw4JVQUvtaeZBj0oc3Q&s=10";
         advice = "Your BMI is below the healthy range.";
         tips = `
             <h3>Do's</h3>
@@ -45,7 +45,7 @@ function calculateBMI() {
     } else if (bmi < 25) {
 
         category = "Normal Weight";
-        image = "https://placehold.co/300x200/e5ffe9/254?text=Healthy+Range";
+        image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShE0sqsbrkFxfQOY1zvjacIm9Qk1_7hxc6IEjcA1Uj0Q&s=10";
         advice = "Your BMI is within the healthy range.";
         tips = `
             <h3>Do's</h3>
@@ -64,7 +64,7 @@ function calculateBMI() {
     } else if (bmi < 30) {
 
         category = "Overweight";
-        image = "https://placehold.co/300x200/fff1d6/654?text=Overweight";
+        image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2hkkQ6ryZV5YA8tOeyRE9bm5rbJKnyYeBdhcHXbzqCWjYdAnKFJiRmI2b&s=10";
         advice = "Your BMI is above the healthy range.";
         tips = `
             <h3>Do's</h3>
@@ -83,7 +83,7 @@ function calculateBMI() {
     } else {
 
         category = "Obese";
-        image = "https://placehold.co/300x200/ffe5e5/633?text=Obesity+Range";
+        image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5N2LPfJ2__43lTc4YkdDs1gCiTE2WtjLAL3U5vrY1L-Rvo5v3E4M1tvKS&s=10";
         advice = "Your BMI is in the obesity range.";
         tips = `
             <h3>Do's</h3>
